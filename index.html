@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Kumar — Technical IT Advisor & AI Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #11111a;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8a96e;
+    --accent2: #7b9ea8;
+    --accent3: #8b5cf6;
+    --text: #e8e6e0;
+    --muted: #7a7870;
+    --light: #f0ede6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 8rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 36ch;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #0a0a0f;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-visual {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 60% 50%, rgba(200,169,110,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 80% 20%, rgba(123,158,168,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+  }
+
+  .hero-card {
+    position: relative; z-index: 2;
+    width: 320px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+  }
+
+  .hero-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-row {
+    display: flex; justify-content: space-between;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--light);
+    font-weight: 700;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  .scroll-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: horizontal-tb;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--light);
+    margin-bottom: 3rem;
+  }
+
+  /* EXPERTISE */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .expertise-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .expertise-card:hover { background: #1a1a25; }
+  .expertise-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .expertise-card:hover::before { opacity: 1; }
+
+  .expertise-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+  .expertise-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--light);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+  .expertise-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-meta {
+    display: flex; flex-direction: column;
+    padding-top: 0.2rem;
+  }
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .exp-company {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .exp-location {
+    font-size: 0.75rem;
+    color: rgba(122,120,112,0.6);
+    margin-top: 0.25rem;
+  }
+
+  .exp-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--light);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .exp-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin: 1rem 0;
+  }
+  .tag {
+    padding: 0.2rem 0.7rem;
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.2);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .exp-highlights {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .exp-highlights li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex; gap: 0.75rem;
+    line-height: 1.5;
+  }
+  .exp-highlights li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+
+  .skill-category h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-pills {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .pill {
+    padding: 0.35rem 0.9rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .pill:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .edu-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,169,110,0.3);
+  }
+  .edu-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .edu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--light);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .edu-card p { font-size: 0.8rem; color: var(--muted); }
+
+  /* ACHIEVEMENTS */
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .achieve-item {
+    background: var(--card);
+    padding: 2rem;
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .achieve-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: rgba(200,169,110,0.15);
+    line-height: 1;
+    font-weight: 900;
+    flex-shrink: 0;
+    width: 3rem;
+    text-align: right;
+  }
+  .achieve-text h4 {
+    font-size: 0.9rem;
+    color: var(--light);
+    margin-bottom: 0.25rem;
+  }
+  .achieve-text p { font-size: 0.78rem; color: var(--muted); }
+
+  /* LANGUAGES */
+  .lang-row {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .lang-item {
+    flex: 1; min-width: 160px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .lang-item:hover { border-color: var(--accent2); }
+  .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--light);
+    margin-bottom: 0.25rem;
+  }
+  .lang-level { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-left h2 { margin-bottom: 1rem; }
+  .contact-left p { color: var(--muted); max-width: 40ch; margin-bottom: 2.5rem; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .contact-link::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+  }
+  .contact-link:hover::before { transform: scaleY(1); }
+  .contact-link:hover { padding-left: 2rem; border-color: rgba(200,169,110,0.3); }
+  .contact-link-icon { color: var(--accent); font-size: 1rem; width: 1.25rem; text-align: center; }
+  .contact-link-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); display: block; }
+  .contact-link-val { color: var(--text); }
+
+  .contact-right {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .big-stat {
+    text-align: center;
+    padding: 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .big-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .big-stat-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .big-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 2rem; }
+    .hero-right { display: none; }
+    .container { padding: 0 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .achieve-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AK / Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">// Technical IT Advisor — 14+ Years</p>
+    <h1>Abhishek<br><em>Kumar</em></h1>
+    <p class="hero-sub">AI Strategist. Digital Transformation Leader. From automotive cockpits to copper mines — bridging deep tech and enterprise scale.</p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-card">
+      <div class="hero-card-label">// Career Snapshot</div>
+      <div class="stat-row">
+        <span class="stat-label">Experience</span>
+        <span class="stat-val">14+ yrs</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Location</span>
+        <span class="stat-val">Stuttgart, DE</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Industries</span>
+        <span class="stat-val">Automotive / Mining / MedTech</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Education</span>
+        <span class="stat-val">M.Sc. TU Darmstadt</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Focus</span>
+        <span class="stat-val">AI, Robotics, Leadership</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <p class="section-label">01 / Expertise</p>
+    <h2>Where Deep Tech<br>Meets Business Impact</h2>
+    <div class="expertise-grid reveal">
+      <div class="expertise-card">
+        <span class="expertise-icon">🤖</span>
+        <h3>AI & Intelligent Systems</h3>
+        <p>Agentic AI, Multi-Agent Workflows, LLM integration, RAG pipelines, Computer Vision, and AIOps platforms delivering real-time predictive intelligence.</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-icon">🚗</span>
+        <h3>Automotive & ADAS</h3>
+        <p>Vehicle infotainment, ADAS perception, HMI design, cockpit development — from Jaguar Land Rover to Volkswagen, LG Electronics and Robert Bosch.</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-icon">🏭</span>
+        <h3>Digital Transformation</h3>
+        <p>Industry 4.0 at scale — SAP ERP across full value chains, IoT (cameras, telematics), Fleet Management, and end-to-end enterprise digitization.</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-icon">☁️</span>
+        <h3>Cloud & Architecture</h3>
+        <p>Distributed system design with Kubernetes, NGINX, Kafka, Redis, API Gateways, Azure, AWS, and Google Cloud — fault-tolerant at enterprise scale.</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-icon">🔬</span>
+        <h3>Computer Vision & 3D</h3>
+        <p>Motion-based Scene Reconstruction (MSR), Point Cloud 3D reconstruction, Epipolar Flow, Structure-from-Motion — production ADAS systems for Daimler.</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-icon">🌏</span>
+        <h3>Global Delivery & Strategy</h3>
+        <p>Startup partnerships and global delivery across USA, UK, Germany, India, Indonesia, Italy, Australia — project bidding, vendor management, OEM advisory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">02 / Experience</p>
+    <h2>14 Years Across<br>3 Continents</h2>
+    <div class="experience-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <span class="exp-period">2022 — 2026</span>
+          <span class="exp-company">PT Amman Mineral<br>Nusa Tenggara</span>
+          <span class="exp-location">📍 Sumbawa, Indonesia</span>
+        </div>
+        <div class="exp-content">
+          <h3>Advisor — Technical IT</h3>
+          <div class="exp-tags">
+            <span class="tag">AI Agents</span><span class="tag">AIOps</span><span class="tag">SAP</span>
+            <span class="tag">Kubernetes</span><span class="tag">IoT</span><span class="tag">LLM</span>
+            <span class="tag">RAG</span><span class="tag">Fleet Management</span>
+          </div>
+          <ul class="exp-highlights">
+            <li>Led digital transformation of a copper & gold mining company across the full value chain — mine, processing, smelting, power plant, and port logistics</li>
+            <li>Delivered AIOps platform with predictive analytics, real-time insight and asset health monitoring across operations</li>
+            <li>Architected and delivered AI stack: Agents, Workflows, Orchestration, Kubernetes, Cloud, OpenAI models, RAG and LLM</li>
+            <li>Delivered Fleet Management system with real-time analytics (DB, Maps, K8S, NGINX, React)</li>
+            <li>Supported SAP design workshops for FICO, PPQM, PM, PP across multiple business units</li>
+            <li>Managed startup partnerships, project bidding, and supplier/vendor recommendations globally</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <span class="exp-period">2021 — 2022</span>
+          <span class="exp-company">Technology & Strategy<br>Engineering GmbH</span>
+          <span class="exp-location">📍 Munich, Germany</span>
+        </div>
+        <div class="exp-content">
+          <h3>Senior Consultant — Medical Device</h3>
+          <div class="exp-tags">
+            <span class="tag">C++</span><span class="tag">Qt/QML</span><span class="tag">CAN Bus</span>
+            <span class="tag">Medical Devices</span><span class="tag">TDD</span>
+          </div>
+          <ul class="exp-highlights">
+            <li>Developed LivaNova Heart-Lung Machine (HLM) cockpit integrating pumps, sensors, control units and battery for cardiopulmonary treatment</li>
+            <li>Built using C++, Qt (QML), JavaScript with CAN message interface</li>
+            <li>Coordinated between R&D, PMO and testing teams; validated deliverables with QTest and QMock</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <span class="exp-period">2020 — 2021</span>
+          <span class="exp-company">LG Electronics<br>(via E-Tribe)</span>
+          <span class="exp-location">📍 Wolfsburg, Germany</span>
+        </div>
+        <div class="exp-content">
+          <h3>Sub-Project Manager — EV Cockpit</h3>
+          <div class="exp-tags">
+            <span class="tag">MIB3</span><span class="tag">ICAS3</span><span class="tag">Program Management</span>
+            <span class="tag">Cockpit22+</span><span class="tag">UN-ECE Compliance</span>
+          </div>
+          <ul class="exp-highlights">
+            <li>Coordinated Volkswagen Wolfsburg and LG Electronics Korea for the Cockpit22+ electric vehicle program</li>
+            <li>Supported EU Program Head in supplier reviews and UN-ECE security compliance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <span class="exp-period">2018 — 2020</span>
+          <span class="exp-company">Robert Bosch GmbH<br>(via Brunel GmbH)</span>
+          <span class="exp-location">📍 Hildesheim, Germany</span>
+        </div>
+        <div class="exp-content">
+          <h3>Software Developer — ADAS / Computer Vision</h3>
+          <div class="exp-tags">
+            <span class="tag">C++</span><span class="tag">Computer Vision</span><span class="tag">MISRA</span>
+            <span class="tag">GTest/GMock</span><span class="tag">Scene Reconstruction</span><span class="tag">Daimler ADAS</span>
+          </div>
+          <ul class="exp-highlights">
+            <li>Developed Motion-based Scene Reconstruction (MSR) for Daimler's Driver Assistance system using C++ computer vision algorithms</li>
+            <li>Implemented Epipolar Flow (EFF), Structure-from-Motion (SfM), and Radial Segment Pixel (RS) modules</li>
+            <li>Resolved 400+ MISRA Level 8/9 warnings; practiced Test-Driven Development with GMock and GTest</li>
+            <li>Validated across Calibration, Triangulation, Odometry, VHM, Light Ray, Pedestrian, Free Space modules</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <span class="exp-period">2011 — 2014</span>
+          <span class="exp-company">Tata Consultancy Services<br>(TCS)</span>
+          <span class="exp-location">📍 Coventry, UK & Bangalore, India</span>
+        </div>
+        <div class="exp-content">
+          <h3>IT Analyst / System Engineer — Jaguar Land Rover</h3>
+          <div class="exp-tags">
+            <span class="tag">Speech Recognition</span><span class="tag">HMI</span><span class="tag">Infotainment</span>
+            <span class="tag">MVC</span><span class="tag">Automotive</span>
+          </div>
+          <ul class="exp-highlights">
+            <li>Developed speech system and HMI for Jaguar Land Rover vehicle infotainment (Music, Call, Tuners) at Coventry, UK</li>
+            <li>Presented HMI Framework, GUI Design and MVC Architecture to JLR stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <span class="exp-period">2008 — 2010</span>
+          <span class="exp-company">Wipro Technologies</span>
+          <span class="exp-location">📍 India</span>
+        </div>
+        <div class="exp-content">
+          <h3>Project Engineer — Voice Recognition</h3>
+          <div class="exp-tags">
+            <span class="tag">Voice Recognition</span><span class="tag">Bluetooth (AVRCP/A2DP)</span>
+            <span class="tag">USB</span><span class="tag">Johnson Controls</span>
+          </div>
+          <ul class="exp-highlights">
+            <li>Developed Voice Recognition System for Hands-Free Telephony and Music for Johnson Controls (Mazda and Mitsubishi cars)</li>
+            <li>Earned Appreciation Award for Voice Recognition Feature enhancement</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <p class="section-label">03 / Technical Skills</p>
+    <h2>The Full Stack of<br>a Technical Strategist</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-category">
+        <h3>AI & Machine Learning</h3>
+        <div class="skill-pills">
+          <span class="pill">Agentic AI</span><span class="pill">Multi-Agent</span><span class="pill">LLM</span>
+          <span class="pill">RAG</span><span class="pill">Computer Vision</span><span class="pill">TensorFlow</span>
+          <span class="pill">Deep Learning</span><span class="pill">OpenAI</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Languages</h3>
+        <div class="skill-pills">
+          <span class="pill">C++</span><span class="pill">Python</span><span class="pill">JavaScript</span>
+          <span class="pill">C</span><span class="pill">Java</span><span class="pill">HTML</span>
+          <span class="pill">XML</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Cloud & Infrastructure</h3>
+        <div class="skill-pills">
+          <span class="pill">Kubernetes</span><span class="pill">NGINX</span><span class="pill">Kafka</span>
+          <span class="pill">Azure</span><span class="pill">AWS S3/EC</span><span class="pill">Google Cloud</span>
+          <span class="pill">Snowflake</span><span class="pill">Elastic Cloud</span><span class="pill">Docker</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Databases & Caching</h3>
+        <div class="skill-pills">
+          <span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">SQLite</span>
+          <span class="pill">Redis</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Development Tools</h3>
+        <div class="skill-pills">
+          <span class="pill">Qt/QML</span><span class="pill">GTK</span><span class="pill">React</span>
+          <span class="pill">Jenkins</span><span class="pill">Git</span><span class="pill">SVN</span>
+          <span class="pill">Jupyter</span><span class="pill">Visual Studio</span><span class="pill">PyCharm</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Protocols & Systems</h3>
+        <div class="skill-pills">
+          <span class="pill">CAN Bus</span><span class="pill">OPC-UA</span><span class="pill">Bluetooth</span>
+          <span class="pill">D-Bus</span><span class="pill">Linux</span><span class="pill">QNX</span>
+          <span class="pill">Android</span><span class="pill">LLVM/Clang</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Enterprise & SAP</h3>
+        <div class="skill-pills">
+          <span class="pill">SAP FICO</span><span class="pill">SAP PP/QM</span><span class="pill">SAP PM</span>
+          <span class="pill">Industry 4.0</span><span class="pill">IoT</span><span class="pill">ERP</span>
+          <span class="pill">TOGAF 10</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Code Quality & Testing</h3>
+        <div class="skill-pills">
+          <span class="pill">MISRA C++</span><span class="pill">GTest/GMock</span><span class="pill">PRQA QACpp</span>
+          <span class="pill">TDD</span><span class="pill">CANoe</span><span class="pill">CANape</span>
+          <span class="pill">Parasoft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">04 / Education</p>
+    <h2>Academic Foundations</h2>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-year">2024 — 2025</div>
+        <h3>Executive Program in General Management</h3>
+        <p>Indian Institute of Management, Kolkata — India (Online + Campus)</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2014 — 2021</div>
+        <h3>M.Sc. Distributed Software Systems<br>(Computer Science)</h3>
+        <p>Technische Universität Darmstadt — Darmstadt, Germany</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2003 — 2007</div>
+        <h3>B.E. Computer Science & Engineering</h3>
+        <p>Visveswaraya Technological University — Bangalore, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section>
+  <div class="container">
+    <p class="section-label">05 / Awards & Recognition</p>
+    <h2>Recognized Across<br>the Career</h2>
+    <div class="achieve-grid reveal">
+      <div class="achieve-item">
+        <div class="achieve-num">01</div>
+        <div class="achieve-text">
+          <h4>Key Contributor Award</h4>
+          <p>LG Soft India — 2010</p>
+        </div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">02</div>
+        <div class="achieve-text">
+          <h4>Centre of Excellence Award</h4>
+          <p>LG Soft India — Rosemary-2 model development, 2010</p>
+        </div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">03</div>
+        <div class="achieve-text">
+          <h4>Voice Recognition Appreciation</h4>
+          <p>Wipro Technologies — Feature enhancement excellence, 2008</p>
+        </div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">04</div>
+        <div class="achieve-text">
+          <h4>Highest Score — Code Gym (C Language)</h4>
+          <p>Wipro Technologies — 77%, 2008</p>
+        </div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">05</div>
+        <div class="achieve-text">
+          <h4>District Level Topper — Class 10</h4>
+          <p>State Board Examinations, 1999</p>
+        </div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">06</div>
+        <div class="achieve-text">
+          <h4>International Presentations</h4>
+          <p>Coventry UK, Holland USA — Jaguar Cars, Mazda Voice workshops</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div style="margin-top: 5rem;">
+      <p class="section-label">Languages</p>
+      <div class="lang-row">
+        <div class="lang-item">
+          <div class="lang-name">English</div>
+          <div class="lang-level">IELTS 7 Band</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Hindi</div>
+          <div class="lang-level">Mother Tongue</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Deutsch</div>
+          <div class="lang-level">CEFR A2</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Bahasa</div>
+          <div class="lang-level">Intermediate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="section-label">06 / Contact</p>
+        <h2>Seeking Strategic<br>Leadership in AI,<br>IT & Robotics</h2>
+        <p>Open to opportunities with OEMs, Product Startups, and Consulting firms across AI, IT, Robotics and Automation.</p>
+        <div class="contact-links">
+          <a href="mailto:abhishek31704@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            <div>
+              <span class="contact-link-label">Email</span>
+              <span class="contact-link-val">abhishek31704@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:00491637135265" class="contact-link">
+            <span class="contact-link-icon">☎</span>
+            <div>
+              <span class="contact-link-label">Phone</span>
+              <span class="contact-link-val">+49 163 713 5265</span>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/abhishek-kumar-a1523b20/" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            <div>
+              <span class="contact-link-label">LinkedIn</span>
+              <span class="contact-link-val">abhishek-kumar-a1523b20</span>
+            </div>
+          </a>
+          <a href="https://github.com/repos?q=owner%3A%40me" target="_blank" class="contact-link">
+            <span class="contact-link-icon">⌥</span>
+            <div>
+              <span class="contact-link-label">GitHub</span>
+              <span class="contact-link-val">View Repositories</span>
+            </div>
+          </a>
+          <div class="contact-link" style="cursor:default;">
+            <span class="contact-link-icon">📍</span>
+            <div>
+              <span class="contact-link-label">Location</span>
+              <span class="contact-link-val">Stuttgart, Germany</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="big-stats-row">
+          <div class="big-stat">
+            <div class="big-stat-num">14+</div>
+            <div class="big-stat-label">Years Experience</div>
+          </div>
+          <div class="big-stat">
+            <div class="big-stat-num">3</div>
+            <div class="big-stat-label">Continents</div>
+          </div>
+        </div>
+        <div class="big-stats-row">
+          <div class="big-stat">
+            <div class="big-stat-num">6+</div>
+            <div class="big-stat-label">Industries</div>
+          </div>
+          <div class="big-stat">
+            <div class="big-stat-num">4</div>
+            <div class="big-stat-label">Languages</div>
+          </div>
+        </div>
+        <div class="big-stat">
+          <div class="big-stat-num" style="font-size:2rem;">IIM Kolkata · TU Darmstadt</div>
+          <div class="big-stat-label">Academic Excellence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Abhishek Kumar — All Rights Reserved</p>
+  <p>Stuttgart, Germany · abhishek31704@gmail.com</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
